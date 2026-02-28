@@ -50,9 +50,9 @@ function Count() {
       <div>
         <h3>
           {count === 0 && `${count} Today is ${date.toDateString()}`}
-          {count < 0 &&
+          {count < 0 && `${count} days ago was ${date.toDateString()}`}
+          {count > 0 &&
             `${Math.abs(count)} days from today is ${date.toDateString()}`}
-          {count > 0 && `${count} days ago was ${date.toDateString()}`}
         </h3>
       </div>
     </div>
