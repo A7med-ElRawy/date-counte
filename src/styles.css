@@ -1,0 +1,25 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+.number {
+  margin: 20px auto;
+  max-width: 400px;
+  text-align: center;
+}
+.number .steps {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  font-weight: blod;
+  font-size: 24px;
+}
+.number .count {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  font-weight: blod;
+  font-size: 24px;
+}
