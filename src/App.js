@@ -31,13 +31,23 @@ function Count() {
       setCount((num) => Number(num) + Number(step));
     }
   }
+  function rest() {
+    setNum(1);
+    setCount(0);
+  }
   const date = new Date();
   date.setDate(date.getDate() + count);
   return (
     <div className="number">
       <div className="steps">
-        <input type="range" min={1} max={10} onChange={(e) => changeStep(e)} />
-        {step}
+        <input
+          type="range"
+          min={1}
+          max={10}
+          value={step}
+          onChange={(e) => changeStep(e)}
+        />
+        Step: {step}
       </div>
       <div className="count">
         <button onClick={minasCount}>-</button>
@@ -52,6 +62,7 @@ function Count() {
             `${Math.abs(count)} days from today is ${date.toDateString()}`}
         </h3>
       </div>
+      <button onClick={rest}>Rest</button>
     </div>
   );
 }
