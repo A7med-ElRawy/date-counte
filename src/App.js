@@ -11,13 +11,11 @@ export default function App() {
 }
 
 function Count() {
-  let [step, setNum] = useState(0);
+  let [step, setNum] = useState(1);
   let [count, setCount] = useState(0);
-  function minasStep() {
-    setNum((num) => num - 1);
-  }
-  function plasStpe() {
-    setNum((num) => num + 1);
+  function changeStep(e) {
+    setNum(e.target.value);
+    console.log(step);
   }
   function minasCount() {
     if (step === 0) {
@@ -30,21 +28,30 @@ function Count() {
     if (step === 0) {
       setCount((num) => num + 1);
     } else {
-      setCount((num) => num + step);
+      setCount((num) => Number(num) + Number(step));
     }
+  }
+  function rest() {
+    setNum(1);
+    setCount(0);
   }
   const date = new Date();
   date.setDate(date.getDate() + count);
   return (
     <div className="number">
       <div className="steps">
-        <button onClick={minasStep}>-</button>
-        Steps: {step}
-        <button onClick={plasStpe}>+</button>
+        <input
+          type="range"
+          min={1}
+          max={10}
+          value={step}
+          onChange={(e) => changeStep(e)}
+        />
+        Step: {step}
       </div>
       <div className="count">
         <button onClick={minasCount}>-</button>
-        Count: {count}
+        <input value={count} />
         <button onClick={plasCount}>+</button>
       </div>
       <div>
@@ -55,6 +62,7 @@ function Count() {
             `${Math.abs(count)} days from today is ${date.toDateString()}`}
         </h3>
       </div>
+      <button onClick={rest}>Rest</button>
     </div>
   );
 }
